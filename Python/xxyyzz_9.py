@@ -65,18 +65,44 @@ assert determinant([[3, 1, 4, 2], [-1, 1, 0, 2], [0, 0, -2, 1], [1, 2, 0, 1]]) =
 
 # Exercise 9B
 def gradient_estimator(data):
-    
+    S = len(data)
+    xy = []
+    x = []
+    y = []
+    x2 = []
+    for i in range(0, S):
+        xy.append(data[i][0]*data[i][1])
+        x2.append((data[i][0])**2)
+        x.append(data[i][0])
+        y.append(data[i][1])
+    sumx = sum(x)
+    sumy = sum(y)
+    sumxy = sum(xy)
+    sumx2 = sum(x2)
+    m = (S * sumxy - ((sumx)*(sumy)))/(S*sumx2-(sumx)**2)
+    return m
 
 
 
-# assert gradient_estimator([(1, 2), (2, 3), (3, 5), (4, 4)]) == 0.8, f"Gradient estimator incorrect but got {gradient_estimator([(1, 2), (2, 3), (3, 5), (4, 4)])}"
-# assert gradient_estimator([(0, 0), (1, 1), (2, 4), (3, 9)]) == 3.0, f"Gradient estimator incorrect but got {gradient_estimator([(0, 0), (1 , 1), (2, 4), (3, 9)])}"
+assert gradient_estimator([(1, 2), (2, 3), (3, 5), (4, 4)]) == 0.8, f"Gradient estimator incorrect but got {gradient_estimator([(1, 2), (2, 3), (3, 5), (4, 4)])}"
+assert gradient_estimator([(0, 0), (1, 1), (2, 4), (3, 9)]) == 3.0, f"Gradient estimator incorrect but got {gradient_estimator([(0, 0), (1 , 1), (2, 4), (3, 9)])}"
 
 # (ii) henon_points
-
+a = 1.4
+b = 0.3
+henon_points = [(0, 0)]
+for i in range(0, 10**5):
+    x = henon_points[i][0]
+    y = henon_points[i][1]
+    new_x = 1 - a * (x**2) + y
+    new_y = b * x
+    henon_points.append((new_x, new_y))
+print(henon_points)
+# import matplotlib.pyplot as plt
+# plt.scatter([x[0] for x in henon_points], [x[1] for x in henon_points], s=0.1)
+# plt.show()
 
 
 # (iii) henon_dimension
-
 
 
