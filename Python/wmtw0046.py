@@ -1,169 +1,106 @@
+# I have put some assert statements at the end of each section to help you 
+# check your work. If you want to use them, just remove the leading # character
+# from each line to uncomment them.
+import box
+# Exercise 9A
+def minor(A, n, m):
+    x = []
+    for i in range(len(A)):
+        if i != n:
+            row = []
+            for j in range(len(A[i])):
+                if j != m:
+                    row.append(A[i][j])
+            x.append(row)
+    return x
+assert minor([[1, 2, 3], [0, 4, 5], [7, 8, 9]], 0, 0) == [[4, 5], [8, 9]], f"Minor incorrect but got {minor([[1, 2, 3], [0, 4, 5], [7, 8, 9]], 0, 0)}"
+assert minor([[1, 2, 3], [0, 4, 5], [7, 8, 9]], 1, 0) == [[2, 3], [8, 9]], f"Minor incorrect but got {minor([[1, 2, 3], [0, 4, 5], [7, 8, 9]], 1, 0)}"
+def determinant(A):
+    if len(A)==1:
+        return A[0][0]
 
-#Functions to import - you may not import additional functions.
-from random import shuffle
-from time import perf_counter
-import matplotlib.pyplot as plt
+    # if len(A)==3:
+    #     a = A[0][0]
+    #     b = A[0][1]
+    #     c = A[0][2]
 
-#Part A Sorting
+    #     aMinor = minor(A,0,0)
+    #     aMinorDet = determinant(aMinor)
+    #     aMinorDetMult = a * aMinorDet
 
-#Question A1 MergeSort Data
-def mergesort(mylist):
-    '''First␣we␣deal␣with␣lists␣of␣length␣1␣(or␣0)'''
-    if len(mylist) <= 1:
-        return mylist
-    '''We␣split␣longer␣lists␣into␣two␣halves,
-␣␣␣␣and␣send␣each␣half␣to␣be␣sorted.'''
-    m = len(mylist) // 2
-    l = mergesort(mylist[:m])
-    r = mergesort(mylist[m:])
-    '''Finally␣we␣put␣the␣two␣sorted␣lists␣back␣together,
-␣␣␣␣interleaving␣them␣in␣the␣correct␣way.'''
-    result = []
-    i = j = 0
-    while (len(result)<len(r)+len(l)):
-        if l[i] < r[j]:
-            result.append(l[i])
-            i = i+1
-        else:
-            result.append(r[j])
-            j = j+1
-        if i == len(l) or j == len(r):
-            result.extend(l[i:] or r[j:])
-            break
-    return result
-time = []
-for i in range (1,11):
-    nonrandomlist = list(range(1, (2**i)+1))
-    initialtime = perf_counter()
-    shuffle(nonrandomlist)
-    newlist = mergesort(nonrandomlist)
-    finaltime = perf_counter()
-    timetaken = finaltime - initialtime
-    time.append(timetaken)
-#print(time)
+    #     bMinor = minor(A,0,1)
+    #     bMinorDet = determinant(bMinor)
+    #     bMinorDetMult = b * bMinorDet
 
+    #     cMinor = minor(A,0,2)
+    #     cMinorDet = determinant(cMinor)
+    #     cMinorDetMult = c * cMinorDet
 
+    #     # print ('a', a, aMinor, aMinorDet, aMinorDetMult)
+    #     # print ('b', b, bMinor, bMinorDet, bMinorDetMult)
+    #     # print ('c', c, cMinor, cMinorDet, cMinorDetMult)
 
+    #     return aMinorDetMult - bMinorDetMult + cMinorDetMult
 
-#Question A2 Mergesort Plot
-x_vals = [2**i for i in range(1,11)]
-y_vals = time
-plt.figure()
-plt.loglog(x_vals, y_vals)
-#plt.show()
+    topRow = A[0]
 
+    total = 0
+    multiplier = 1
+    for index, topRowEntry in enumerate(topRow):
+        minorValue = minor(A,0,index)
+        minorDet = determinant(minorValue)
+        minorDetMult = topRowEntry * minorDet
 
-#Question A3 Insertionsort
+        total = total + (minorDetMult * multiplier)
+        multiplier = multiplier * -1
 
-def insertionsortFindIndex(ls, value):
-    if len(ls) == 0:
-        return 0
-    index = 0
-    while len(ls) > index and ls[index] < value:
-        index = index + 1
-
-    return index
+    return total
 
 
-def insertionsort(somelist):
-    sortedlist = []
-    while len(somelist) > 0:
-        x = somelist.pop(0)
-        index = insertionsortFindIndex(sortedlist, x)
-        sortedlist.insert(index, x)
+assert determinant([[6]]) == 6, f"Determinant incorrect but got {determinant([[6]])}"
+assert determinant([[1, 2], [3, 4]]) == -2, f"Determinant incorrect but got {determinant([[1, 2], [3, 4]])}"
+assert determinant([[1, 2, 3], [0, 4, 5], [7, 8, 9]]) == -18, f"Determinant incorrect but got {determinant([[1, 2, 3], [0, 4, 5], [7, 8, 9]])}"
+assert determinant([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == 0, f"Determinant incorrect but got {determinant([[1, 2, 3], [4, 5, 6], [7, 8, 9]])}"
+assert determinant([[3, 1, 4, 2], [-1, 1, 0, 2], [0, 0, -2, 1], [1, 2, 0, 1]]) == 36, f"Determinant incorrect but got {determinant([[3, 1, 4, 2], [-1, 1, 0, 2], [0, 0, -2, 1], [1, 2, 0, 1]])}"
 
-    return sortedlist
-
-
-    
-
-
-
-#Question A4 Insertsort Plot
-insertionlist = [2**i for i in range(1,11)]
-timetaken = []
-for i in range(1,11):
-    initialtime = perf_counter()
-    unrandomlist = list((range(1, 2**i+1)))
-    shuffle(unrandomlist)
-    fixedlist = insertionsort(unrandomlist)
-    finaltime = perf_counter()
-    totaltime = finaltime - initialtime
-    timetaken.append(totaltime)
-
-print(insertionlist, timetaken)
-plt.figure()
-plt.loglog(insertionlist, timetaken)
-#plt.show()
+# Exercise 9B
+def gradient_estimator(data):
+    S = len(data)
+    xy = []
+    x = []
+    y = []
+    x2 = []
+    for i in range(0, S):
+        xy.append(data[i][0]*data[i][1])
+        x2.append((data[i][0])**2)
+        x.append(data[i][0])
+        y.append(data[i][1])
+    sumx = sum(x)
+    sumy = sum(y)
+    sumxy = sum(xy)
+    sumx2 = sum(x2)
+    m = (S * sumxy - ((sumx)*(sumy)))/(S*sumx2-(sumx)**2)
+    return m
 
 
-#Question A5 Countingsort Code
 
-def countingsort(mylist):
-    maximum = max(mylist)
-    buckets = [[]]*(maximum+1)
-    for x in mylist:
-        if len(buckets[x]) == 0:
-            buckets[x] = [x]
-        else:
-            buckets[x].append(x)
-    output = []
-    for bucket in buckets:
-        for x in bucket:
-            output.append(x)
-    return output
+assert gradient_estimator([(1, 2), (2, 3), (3, 5), (4, 4)]) == 0.8, f"Gradient estimator incorrect but got {gradient_estimator([(1, 2), (2, 3), (3, 5), (4, 4)])}"
+assert gradient_estimator([(0, 0), (1, 1), (2, 4), (3, 9)]) == 3.0, f"Gradient estimator incorrect but got {gradient_estimator([(0, 0), (1 , 1), (2, 4), (3, 9)])}"
 
-
-#Question A6 Countingsort Efficiency
-A = [1,2,3]
-B = [1,10000, 100000]
+# (ii) henon_points
+a = 1.4
+b = 0.3
+henon_points = [(0, 0)]
+for i in range(0, 10**5):
+    x = henon_points[i][0]
+    y = henon_points[i][1]
+    new_x = 1 - a * (x**2) + y
+    new_y = b * x
+    henon_points.append((new_x, new_y))
+print(henon_points)
+# import matplotlib.pyplot as plt
+# plt.scatter([x[0] for x in henon_points], [x[1] for x in henon_points], s=0.1)
+# plt.show()
 
 
-#Question B7 triple_riffle
-
-def triple_riffle(mylist):
-    third = int((len(mylist))/3)
-    twothirds = 2*third
-    output = []
-    A = mylist[:third]
-    B = mylist[third:twothirds]
-    C = mylist[twothirds:]
-    for i in range (0, len(A)):
-        output.append(C[i])
-        output.append(B[i])
-        output.append(A[i])
-    if len(C)!=len(B):
-        for i in range(len(A),len(C)):
-            output.append(C[i])
-    return output
-
-    
-#Question B8 triple_riffle_repeat
-
-def triple_rifflerepeat(mylist,n):
-    shuffled = mylist.copy()
-    for i in range(n):
-        shuffled = triple_riffle(shuffled)
-    return shuffled
-
-    
-    
-#Question B9 triple_riffle period
-
-def period(k):
-    original = list(range(k))
-    shuffled = original.copy()
-    n = 0
-    while True:
-        shuffled = triple_riffle(shuffled)
-        n += 1
-        if shuffled == original:
-            return n
-
-# for i in range(1, 21):
-    # print(f"Period of {i} is {period(i)}")
-
-    
-
-#Question B10 triple_riffle analysis
-#For small values of k, the period is mostly equal to k, but larger values of k can be below or equal to k.
+# (iii) henon_dimension
