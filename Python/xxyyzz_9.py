@@ -104,5 +104,3 @@ print(henon_points)
 
 
 # (iii) henon_dimension
-
-
