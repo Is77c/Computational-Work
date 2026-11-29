@@ -64,7 +64,8 @@ assert determinant([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == 0, f"Determinant incorr
 assert determinant([[3, 1, 4, 2], [-1, 1, 0, 2], [0, 0, -2, 1], [1, 2, 0, 1]]) == 36, f"Determinant incorrect but got {determinant([[3, 1, 4, 2], [-1, 1, 0, 2], [0, 0, -2, 1], [1, 2, 0, 1]])}"
 
 # Exercise 9B
-# (i) gradient_estimator(data)
+def gradient_estimator(data):
+    
 
 
 
