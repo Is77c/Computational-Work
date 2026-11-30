@@ -97,7 +97,7 @@ for i in range(0, 10**5):
     new_x = 1 - a * (x**2) + y
     new_y = b * x
     henon_points.append((new_x, new_y))
-print(henon_points)
+# print(henon_points)
 # import matplotlib.pyplot as plt
 # plt.scatter([x[0] for x in henon_points], [x[1] for x in henon_points], s=0.1)
 # plt.show()
