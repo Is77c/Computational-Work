@@ -27,7 +27,7 @@
 # TASK 2 
 
 #a)
-
+n <- 1000
 samples <- rbinom(1000, 4, 0.5)
 partmeans <- cumsum(samples) / (1:1000)
 plot(partmeans, type = "l", ylim = c(1, 3), col="purple",
@@ -38,5 +38,7 @@ partmeans <- cumsum(samples) / (1:n)
 points(partmeans, type = "l", col = "purple")
 
 abline(h = 2)
-# samplemean = mean(binom1000)
-# plot(samplemean)
+
+
+# TASK 3
+
