@@ -27,18 +27,39 @@
 # TASK 2 
 
 #a)
-n <- 1000
-samples <- rbinom(1000, 4, 0.5)
-partmeans <- cumsum(samples) / (1:1000)
-plot(partmeans, type = "l", ylim = c(1, 3), col="purple",
-xlab="sample size", ylab="mean",
-main="Convergence of sample means to expectation")
-samples <- rbinom(n, 4, 0.5)
-partmeans <- cumsum(samples) / (1:n)
-points(partmeans, type = "l", col = "purple")
+# n <- 1000
+# samples <- rbinom(1000, 4, 0.5)
+# partmeans <- cumsum(samples) / (1:1000)
+# plot(partmeans, type = "l", ylim = c(1, 3), col="purple",
+# xlab="sample size", ylab="mean",
+# main="Convergence of sample means to expectation")
+# samples <- rbinom(n, 4, 0.5)
+# partmeans <- cumsum(samples) / (1:n)
+# points(partmeans, type = "l", col = "purple")
 
-abline(h = 2)
+# abline(h = 2)
 
 
 # TASK 3
+# The Central Limit Theorem (CLT) states that, for a sufficiently large sample size, the distribution of the
+# sample mean will be approximately normally distributed, regardless of the original distribution of the
+# data.
+# Your task is to:
+# • Simulate random samples from the Poisson distribution (same parameters as above).
+# • Repeat 1000 times: simulate a random sample of size 100 and compute the sample mean. Create
+# a vector storing each of these 1000 sample means. Hint: you might find the replicate command
+# useful here.
+# • Plot a histogram of the sample means (you should make a density plot).
+# • Identify the theoretical normal distribution which the CLT tells us approximates the distribution
+# of the sample mean.
+# • Compare the histogram of the sample means to the PDF of the theoretical normal distribution.
+# Required output:
 
+
+# (a) Provide a density histogram of the sample means, together with a plot of the PDF of the theoretical
+# normal distribution on the same axes. (8 marks)
+# for (i in 1:1000) {
+#     poisson100 <- rpois(100, 1)
+# }
+samples <- rpois(n = 1000, lambda = 4)
+plot(hist(samples, breaks = 8 + 0.5))
