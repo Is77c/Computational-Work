@@ -58,8 +58,18 @@
 
 # (a) Provide a density histogram of the sample means, together with a plot of the PDF of the theoretical
 # normal distribution on the same axes. (8 marks)
-# for (i in 1:1000) {
-#     poisson100 <- rpois(100, 1)
-# }
-samples <- rpois(n = 1000, lambda = 4)
-plot(hist(samples, breaks = 8 + 0.5))
+
+lambda <- 5            
+n <- 100                   
+
+sample_means <- replicate(1000, mean(rpois(n, lambda = lambda)))
+
+clt_mean <- lambda
+clt_sd <- sqrt(lambda / n)
+
+hist(sample_means,freq = FALSE, breaks = 25, col = "purple")
+
+curve(dnorm(x, mean = clt_mean, sd = clt_sd),
+      col = "cyan",
+      lwd = 2,
+      add = TRUE)
