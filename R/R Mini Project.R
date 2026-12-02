@@ -31,15 +31,15 @@ set.seed(123)
 # poisson100 <- rpois(100, 1)
 # print(mean(poisson100))
 # print(var(poisson100))
-# plot(hist(poisson100, breaks = 8 + 0.5))
+# # plot(hist(poisson100, breaks = 8 + 0.5))
 # poisson1000 <- rpois(1000, 1)
 # print(mean(poisson1000))
 # print(var(poisson1000))
-# plot(hist(poisson1000, breaks = 8 + 0.5))
+# # plot(hist(poisson1000, breaks = 8 + 0.5))
 # poisson10000 <- rpois(10000, 1)
 # print(mean(poisson10000))
 # print(var(poisson10000))
-# plot(hist(poisson10000, breaks = 8 + 0.5))
+# # plot(hist(poisson10000, breaks = 8 + 0.5))
 
 # TASK 2 
 
@@ -57,3 +57,16 @@ set.seed(123)
 # abline(h = 2)
 # samplemean = mean(binom1000)
 # plot(samplemean)
+
+lambda <- 5
+n <- 100
+reps <- 1000
+
+sample_means <- replicate(1000, mean(rpois(n, lambda = lambda)))
+
+clt_mean <- lambda
+clt_sd <- sqrt(lambda / n)
+
+hist(sample_means, freq = FALSE, breaks = 25, col = "lightblue")
+
+curve(dnorm(x, mean = clt_mean, sd = clt_sd),  col = "red",  lwd = 2,  add = TRUE)
