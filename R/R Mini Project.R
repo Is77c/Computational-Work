@@ -9,8 +9,8 @@ set.seed(123)
 # plot(hist(binomial100, breaks = 4 + 0.5))
 # binomial1000 <- rbinom(1000, size = 4, prob = 0.5)
 # plot(hist(binomial1000, breaks = 4 + 0.5))
-binomial10000 <- rbinom(10000, size = 4, prob = 0.5)
-plot(hist(binomial10000, breaks = 4 + 0.5))
+# binomial10000 <- rbinom(10000, size = 4, prob = 0.5)
+# plot(hist(binomial10000, breaks = 4 + 0.5))
 
 
 # (a)(ii)
@@ -29,15 +29,15 @@ plot(hist(binomial10000, breaks = 4 + 0.5))
 
 #a)
 
-samples <- rbinom(1000, 4, 0.5)
-partmeans <- cumsum(samples) / (1:1000)
-plot(partmeans, type = "l", ylim = c(1, 3), col="purple",
-xlab="sample size", ylab="mean",
-main="Convergence of sample means to expectation")
-samples <- rbinom(n, 4, 0.5)
-partmeans <- cumsum(samples) / (1:n)
-points(partmeans, type = "l", col = "purple")
+# samples <- rbinom(1000, 4, 0.5)
+# partmeans <- cumsum(samples) / (1:1000)
+# plot(partmeans, type = "l", ylim = c(1, 3), col="purple",
+# xlab="sample size", ylab="mean",
+# main="Convergence of sample means to expectation")
+# samples <- rbinom(1000, 4, 0.5)
+# partmeans <- cumsum(samples) / (1:1000)
+# points(partmeans, type = "l", col = "purple")
 
-abline(h = 2)
+# abline(h = 2)
 # samplemean = mean(binom1000)
 # plot(samplemean)
