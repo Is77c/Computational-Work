@@ -61,12 +61,8 @@ set.seed(123)
 lambda <- 5
 n <- 100
 reps <- 1000
-
 sample_means <- replicate(1000, mean(rpois(n, lambda = lambda)))
-
 clt_mean <- lambda
 clt_sd <- sqrt(lambda / n)
-
-hist(sample_means, freq = FALSE, breaks = 25, col = "lightblue")
-
+hist(sample_means, freq = FALSE, breaks = 25)
 curve(dnorm(x, mean = clt_mean, sd = clt_sd),  col = "red",  lwd = 2,  add = TRUE)
