@@ -58,11 +58,11 @@ set.seed(123)
 # samplemean = mean(binom1000)
 # plot(samplemean)
 
-lambda <- 5
-n <- 100
-reps <- 1000
-sample_means <- replicate(1000, mean(rpois(n, lambda = lambda)))
+
+sample_means <- replicate(1000, mean(rpois(100, 5)))
 clt_mean <- lambda
-clt_sd <- sqrt(lambda / n)
+clt_sd <- sqrt(5 / 100)
 hist(sample_means, freq = FALSE, breaks = 25)
 curve(dnorm(x, mean = clt_mean, sd = clt_sd),  col = "red",  lwd = 2,  add = TRUE)
+print(clt_mean)
+print(clt_sd)
