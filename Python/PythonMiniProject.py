@@ -8,6 +8,6 @@ def pi_gl(n):
     for i in range(len(pi4)):
         sumpi4.append((((-1)**(i+1))*pi4[i]))
     pi = 4*sum(sumpi4)
-    return pi
+    return abs(pi)
 
 print(pi_gl(10000))
