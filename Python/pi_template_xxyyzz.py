@@ -64,11 +64,12 @@ pi_wallis_error = []
 for i in range(1, 501):
     pi_wallis_error.append(pi_wallis(i)-math.pi)
 # print(pi_wallis_error)
-plt.figure
-plt.plot(pi_gl_error)
-# plt.plot(pi_nil_error)
-# plt.plot(pi_wallis_error)
-plt.show
+plt.figure()
+plt.plot(pi_gl_error, label="Gregory-Leibniz")
+plt.plot(pi_nil_error, label="Nilakantha")
+plt.plot(pi_wallis_error, label="Wallis")
+plt.legend()
+plt.show()
 # Q1e
 # Add answers as comments:
 #
