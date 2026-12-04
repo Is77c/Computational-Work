@@ -20,17 +20,26 @@ def pi_gl(n):
         pi4.append(1/x)
         x = x+2
     for i in range(len(pi4)):
-        sumpi4.append((((-1)**(i+1))*pi4[i]))
+        sumpi4.append((((-1)**(i))*pi4[i]))
     pi = 4*sum(sumpi4)
-    return abs(pi)
+    return pi
 
-print(pi_gl(10000))
+# print(pi_gl(10000))
 
 
 
 
 # Q1b
-# pi_nil(n):
+def pi_nil(n):
+    decimals = []
+    for i in range(1, n+1):
+        quotient = (4*(-1)**(i+1))/(2*i*((2*i)+1)*((2*i)+2))
+        decimals.append(quotient)
+    pi = 3+sum(decimals)
+    return pi
+
+print(pi_nil(10000))
+
 
 
 # Q1c
