@@ -7,6 +7,7 @@ Created on Thu Nov 28 14:25:52 2019
 
 ## Please don't change function names!
 import math
+import matplotlib.pyplot as plt
 ########
 # Part 1
 # 
@@ -45,17 +46,29 @@ def pi_nil(n):
 # Q1c
 def pi_wallis(n):
     approxsum = []
-    for i in range(1, n-1):
+    for i in range(1, n+1):
         approxsum.append((2*i/(2*i-1))*(2*i/(2*i+1)))
-    pi = math.prod(approxsum)  
+    pi = 2*math.prod(approxsum)  
     return pi
-print(pi_wallis(3))
+# print(pi_wallis(3))
 
 # Q1d
 pi_gl_error = []
 for i in range(1, 501):
     pi_gl_error.append(pi_gl(i)-math.pi)
-
+pi_nil_error = []
+for i in range(1, 501):
+    pi_nil_error.append(pi_nil(i)-math.pi)
+# print(pi_nil_error)
+pi_wallis_error = []
+for i in range(1, 501):
+    pi_wallis_error.append(pi_wallis(i)-math.pi)
+# print(pi_wallis_error)
+plt.figure
+plt.plot(pi_gl_error)
+# plt.plot(pi_nil_error)
+# plt.plot(pi_wallis_error)
+plt.show
 # Q1e
 # Add answers as comments:
 #
