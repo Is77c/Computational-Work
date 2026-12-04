@@ -10,4 +10,4 @@ def pi_gl(n):
     pi = 4*sum(sumpi4)
     return pi
 
-print(pi_gl(1000))
+print(pi_gl(10000))
