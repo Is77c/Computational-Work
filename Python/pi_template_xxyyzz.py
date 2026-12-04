@@ -6,7 +6,7 @@ Created on Thu Nov 28 14:25:52 2019
 """
 
 ## Please don't change function names!
-
+import math
 ########
 # Part 1
 # 
@@ -38,17 +38,23 @@ def pi_nil(n):
     pi = 3+sum(decimals)
     return pi
 
-print(pi_nil(10000))
+# print(pi_nil(10000))
 
 
 
 # Q1c
-# pi_wallis(n):
-
+def pi_wallis(n):
+    approxsum = []
+    for i in range(1, n-1):
+        approxsum.append((2*i/(2*i-1))*(2*i/(2*i+1)))
+    pi = math.prod(approxsum)  
+    return pi
+print(pi_wallis(3))
 
 # Q1d
-
-
+pi_gl_error = []
+for i in range(1, 501):
+    pi_gl_error.append(pi_gl(i)-math.pi)
 
 # Q1e
 # Add answers as comments:
