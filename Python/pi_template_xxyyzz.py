@@ -72,7 +72,7 @@ plt.legend()
 plt.show()
 # Q1e
 # Add answers as comments:
-#
+# Nilakantha converges the fastest, then Wallis, then Gregory-Leibniz.
 
 ########
 # Part 2
