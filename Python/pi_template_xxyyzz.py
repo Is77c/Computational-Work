@@ -7,6 +7,7 @@ Created on Thu Nov 28 14:25:52 2019
 
 ## Please don't change function names!
 import math
+from random import random
 import matplotlib.pyplot as plt
 ########
 # Part 1
@@ -53,23 +54,23 @@ def pi_wallis(n):
 # print(pi_wallis(3))
 
 # Q1d
-# pi_gl_error = []
-# for i in range(1, 501):
-#     pi_gl_error.append(pi_gl(i)-math.pi)
-# pi_nil_error = []
-# for i in range(1, 501):
-#     pi_nil_error.append(pi_nil(i)-math.pi)
-# # print(pi_nil_error)
-# pi_wallis_error = []
-# for i in range(1, 501):
-#     pi_wallis_error.append(pi_wallis(i)-math.pi)
-# # print(pi_wallis_error)
-# plt.figure()
-# plt.plot(pi_gl_error, label="Gregory-Leibniz")
-# plt.plot(pi_nil_error, label="Nilakantha")
-# plt.plot(pi_wallis_error, label="Wallis")
-# plt.legend()
-# plt.show()
+pi_gl_error = []
+for i in range(1, 501):
+    pi_gl_error.append(pi_gl(i)-math.pi)
+pi_nil_error = []
+for i in range(1, 501):
+    pi_nil_error.append(pi_nil(i)-math.pi)
+# print(pi_nil_error)
+pi_wallis_error = []
+for i in range(1, 501):
+    pi_wallis_error.append(pi_wallis(i)-math.pi)
+# print(pi_wallis_error)
+plt.figure()
+plt.plot(pi_gl_error, label="Gregory-Leibniz")
+plt.plot(pi_nil_error, label="Nilakantha")
+plt.plot(pi_wallis_error, label="Wallis")
+plt.legend()
+plt.show()
 # Q1e
 # Add answers as comments:
 # Nilakantha converges the fastest, then Wallis, then Gregory-Leibniz.
@@ -213,28 +214,56 @@ for i in range(1, 500):
     euler1_approximations.append(pi_euler1(i))
     euler2_approximations.append(pi_euler2(i))
 
-plt.plot(euler1_approximations)
-plt.plot(euler2_approximations)
+plt.plot(euler1_approximations, label="Euler's Method 1")
+plt.plot(euler2_approximations, label="Euler's Method 2")
+plt.legend()
 plt.show()
 
 
 
 # Q2d
 def montecarlo(M):
-
-
+    inside = sum((x - 0.5)**2 + (y - 0.5)**2 <= 0.25
+    for x, y in ((random(), random()) for _ in range(M)))
+    return 4 * inside / M
+# print(montecarlo(10000000))
 
 
 # Q2e
 # (please comment this function out when you've
 # completed this part and added your comment
-# def montecarlo_accuracy(eps):
+def montecarlo_accuracy(eps):
+    timetaken = 0
+    M=1000
+    while True:
+        M = M*2
+        pi_approx = montecarlo(M)
+        timetaken += 1
+        if abs(pi_approx - math.pi) < eps:
+            break
+    return timetaken, M, pi_approx
 
 
 # Add answers as comments
-#
+#the number of iterations required to get a more precise approximation of pi grows exponentially.
 
 
 ##############
 # Part 3 below
 #
+def gausslegendre(n):
+    a = 1
+    b = 1/math.sqrt(2)
+    t = 1/4
+    p = 1
+
+    for _ in range(n):
+        a_next = (a + b) / 2
+        b = math.sqrt(a * b)
+        t -= p * (a - a_next) ** 2
+        a = a_next
+        p *= 2
+
+    pi_approx = ((a + b) ** 2) / (4 * t)
+    return pi_approx
+
