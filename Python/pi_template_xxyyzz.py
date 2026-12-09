@@ -110,13 +110,11 @@ def pi_euler1(n):
         denominator = closest_multiple_of_4(p)
         product *= p / denominator
 
-    return product
-
+    return product*4
 
 
 # Q2b
-def pi_euler2(n):
-    def is_prime(num):
+def is_prime(num):
         if num < 2:
             return False
         for i in range(2, int(num ** 0.5) + 1):
@@ -124,25 +122,105 @@ def pi_euler2(n):
                 return False
         return True
 
-    sumpi = 0.0
-    for i in range(1, n + 1):
-        if not is_prime(i):
-            sumpi += 1 / i
+def isPositivePrime(num):
+    m = 1
+    while True:
+        calc = (4 * m) - 1
+        if is_prime(calc) == False:
+            m += 1
+            continue
+        if (calc > num):
+            return False
+        if (calc == num):
+            return True
+        m += 1
+
+def isNegativePrime(num):
+    m = 1
+    while True:
+        calc = (4 * m) + 1
+        if is_prime(calc) == False:
+            m += 1
+            continue
+        if (calc > num):
+            return False
+        if (calc == num):
+            return True
+        m += 1
+
+def composites(num):
+    divisor = 2
+    while True:
+        result = num / divisor
+        if result < 2:
+            return None
+        if result == int(result):
+            return [divisor, int(result)]
+        divisor += 1
+
+def pi_euler2(n):
+    iters = []
+
+    # print("Calculating the first", n, "terms of the series for pi using Euler's method:")
+    divisor = 0
+
+    for i in range(1, n+1):
+        divisor += 1
+        divisorNumber = 1/divisor
+        if (i < 3):
+            iters.append(divisorNumber)
+            continue
+
+        if isPositivePrime(i):
+            iters.append(divisorNumber)
+            continue
+
+        if isNegativePrime(i):
+            iters.append(-divisorNumber)
+            continue
+
+        compisitesList = composites(i)
+        if compisitesList is None:
+            print('No composites found for', i)
+            iters.append(divisorNumber)
+            continue
+
+        # print('Composites for', i, 'are', compisitesList)
+        first = compisitesList[0]
+        firstValue = iters[first-1]
+        second = compisitesList[1]
+        secondValue = iters[second-1]
+        # print('First:', first, 'Value:', firstValue, 'Second:', second, 'Value:', secondValue)
+
+        if firstValue * secondValue > 0:
+            iters.append(divisorNumber)
         else:
-            if i % 4 == 1:
-                sumpi -= 1 / i
-            else:
-                sumpi += 1 / i
-    return sumpi
+            iters.append(-divisorNumber)
+
+    # print(n,iters)
+    # print('==============================')
+
+    output = 0
+    for term in iters:
+        output += term
+    return output
+
 
 # Q2c
-#
+euler1_approximations = []
+euler2_approximations = []
+for i in range(1, 500):
+    euler1_approximations.append(pi_euler1(i))
+    euler2_approximations.append(pi_euler2(i))
 
+plt.plot(euler1_approximations)
+plt.plot(euler2_approximations)
+plt.show()
 
 
 
 # Q2d
-# def montecarlo(M):
+def montecarlo(M):
 
 
 
