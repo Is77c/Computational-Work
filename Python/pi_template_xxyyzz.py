@@ -53,23 +53,23 @@ def pi_wallis(n):
 # print(pi_wallis(3))
 
 # Q1d
-pi_gl_error = []
-for i in range(1, 501):
-    pi_gl_error.append(pi_gl(i)-math.pi)
-pi_nil_error = []
-for i in range(1, 501):
-    pi_nil_error.append(pi_nil(i)-math.pi)
-# print(pi_nil_error)
-pi_wallis_error = []
-for i in range(1, 501):
-    pi_wallis_error.append(pi_wallis(i)-math.pi)
-# print(pi_wallis_error)
-plt.figure()
-plt.plot(pi_gl_error, label="Gregory-Leibniz")
-plt.plot(pi_nil_error, label="Nilakantha")
-plt.plot(pi_wallis_error, label="Wallis")
-plt.legend()
-plt.show()
+# pi_gl_error = []
+# for i in range(1, 501):
+#     pi_gl_error.append(pi_gl(i)-math.pi)
+# pi_nil_error = []
+# for i in range(1, 501):
+#     pi_nil_error.append(pi_nil(i)-math.pi)
+# # print(pi_nil_error)
+# pi_wallis_error = []
+# for i in range(1, 501):
+#     pi_wallis_error.append(pi_wallis(i)-math.pi)
+# # print(pi_wallis_error)
+# plt.figure()
+# plt.plot(pi_gl_error, label="Gregory-Leibniz")
+# plt.plot(pi_nil_error, label="Nilakantha")
+# plt.plot(pi_wallis_error, label="Wallis")
+# plt.legend()
+# plt.show()
 # Q1e
 # Add answers as comments:
 # Nilakantha converges the fastest, then Wallis, then Gregory-Leibniz.
@@ -79,14 +79,61 @@ plt.show()
 #
 
 # Q2a 
-# def pi_euler1(n):
+def pi_euler1(n):
+    def is_prime(num):
+        if num < 2:
+            return False
+        for i in range(2, int(num ** 0.5) + 1):
+            if num % i == 0:
+                return False
+        return True
+
+    def closest_multiple_of_4(p):
+        if p % 4 == 0:
+            return p
+        elif p % 4 == 1:
+            return p - 1 if (p - (p - 1)) <= ((p + 3) - p) else p + 3
+        elif p % 4 == 2:
+            return p
+        else:  # p % 4 == 3
+            return p - 3 if (p - (p - 3)) <= ((p + 1) - p) else p + 1
+
+    primes = []
+    num = 2
+    while len(primes) < n:
+        if is_prime(num):
+            primes.append(num)
+        num += 1
+
+    product = 1.0
+    for p in primes:
+        denominator = closest_multiple_of_4(p)
+        product *= p / denominator
+
+    return product
 
 
 
 # Q2b
-# def pi_euler2(n):
+def pi_euler2(n):
+    def is_prime(num):
+        if num < 2:
+            return False
+        for i in range(2, int(num ** 0.5) + 1):
+            if num % i == 0:
+                return False
+        return True
 
-
+    sumpi = 0.0
+    for i in range(1, n + 1):
+        if not is_prime(i):
+            sumpi += 1 / i
+        else:
+            if i % 4 == 1:
+                sumpi -= 1 / i
+            else:
+                sumpi += 1 / i
+    return sumpi
 
 # Q2c
 #
